@@ -1,0 +1,100 @@
+const IMG={
+ "professor": "assets/professor.png",
+ "board": "assets/board.png",
+ "mortar": "assets/mortar.png",
+ "tap": "assets/tap.png",
+ "bin": "assets/bin.png",
+ "cauldron": "assets/cauldron.png",
+ "flowers2": "assets/flowers2.png",
+ "bowlPetals": "assets/bowlPetals.png",
+ "herbs": "assets/herbs.png",
+ "crystals2": "assets/crystals2.png",
+ "bowlPowder": "assets/bowlPowder.png",
+ "chamomileSeeds": "assets/chamomileSeeds.png",
+ "bowl": "assets/bowl.png",
+ "dewVial": "assets/dewVial.png",
+ "bowlButterfly": "assets/bowlButterfly.png",
+ "eleve1happy": "assets/eleve1happy.png",
+ "eleve1unhappy": "assets/eleve1unhappy.png",
+ "eleve2happy": "assets/eleve2happy.png",
+ "eleve2unhappy": "assets/eleve2unhappy.png",
+ "eleve3happy": "assets/eleve3happy.png",
+ "eleve3unhappy": "assets/eleve3unhappy.png",
+ "eleve4happy": "assets/eleve4happy.png",
+ "eleve4unhappy": "assets/eleve4unhappy.png",
+ "bg1": "assets/bg1.jpg"
+},$=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+$$('[data-i]').forEach(e=>e.src=IMG[e.dataset.i]);
+const D={flowers:['flowers2','Fleurs'],petals:['bowlPetals','Pétales coupés'],herbs:['herbs','Herbes'],chopped:['herbs','Herbes ciselées'],crystals:['crystals2','Cristaux'],powder:['bowlPowder','Poudre de cristal'],seeds:['chamomileSeeds','Graines'],ground:['bowl','Graines moulues'],water:['bowl','Eau claire'],vial:['dewVial','Rosée'],butterfly:['bowlButterfly','Ailes']};
+const WORK={board:{flowers:['petals',4],herbs:['chopped',4]},mortar:{crystals:['powder',5],seeds:['ground',5]}};
+const R=[['Potion de Sérénité','#8fa8ff',['petals','powder','vial'],'J’ai la migraine…'],['Élixir de Clarté','#86dcc8',['water','chopped','butterfly'],'Je vois tout flou !'],['Tisane des Songes','#b59bff',['water','ground','petals'],'Je n’arrive plus à dormir.'],['Sirop anti-hoquet','#ff9bc4',['chopped','ground','vial','butterfly'],'Hic ! Un sortilège… hic !'],['Philtre des Étoiles','#ffd36b',['water','powder','chopped','petals','butterfly'],'J’ai le trac pour le bal.']];
+const DAYS=[[0,1,0],[2,0,3,1],[4,3,2,4,1]];
+let day=0,n,S,score=0,combo=0,errs=0,known=new Set(),sel=null,drag=null,skip=false,on=false;
+const item=(k,src)=>`<button class="item" data-k="${k}" data-src="${src}"><img src="${IMG[D[k][0]]}" alt="">${D[k][1]}</button>`;
+const msg=t=>$('#msg').textContent=t;
+$('#shelf').innerHTML=['flowers','herbs','crystals','seeds','vial','butterfly'].map(k=>item(k,'shelf')).join('');
+let ac,quiet=false;
+function note(f,d,v,w=0){if(quiet||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}
+const chime=()=>[523,659,784].forEach((f,i)=>note(f,.6,.06,i*.1));
+const TUNE=[262,330,392,440,392,330,294,392,440,523,440,392];let beat=0;
+setInterval(()=>{if(document.hidden)return;const f=TUNE[beat%12];note(f*2,1.6,.018);if(beat%4==0)note(f/2,3,.025);beat++},750);
+for(let i=0;i<9;i++){const e=document.createElement('i');e.className='fly';e.style.cssText=`left:${Math.random()*96}%;top:${8+Math.random()*85}%;animation-delay:-${i*1.3}s`;document.body.append(e)}
+document.body.style.setProperty('--bg',`linear-gradient(#2a1a24b8,#2a1a24e0),url(${IMG.bg1})`);
+function overlay(t,p,b){on=false;$('#oT').textContent=t;$('#oP').textContent=p;$('#go').textContent=b;$('#ov').hidden=false}
+function next(){
+ if(n>=DAYS[day].length)return endDay();
+ const i=DAYS[day][n],r=R[i],max=70+r[2].length*10-day*5;
+ S={r,i,step:0,t:max,max,hold:{},w:0,phase:'prep',stir:0,show:!known.has(i),mis:0};known.add(i);sel=null;on=true;
+ $('#stu').src=IMG['eleve'+(n%4+1)+'unhappy'];$('#say').textContent=r[3];$('#gauge').style.visibility='hidden';
+ msg(S.show?'Nouvelle recette : retiens-la bien !':'Tu la connais : de mémoire !');draw()}
+function draw(){
+ $('#day').textContent=`Journée ${day+1}, élève ${n+1}/${DAYS[day].length}`;$('#score').textContent=`🪙 ${score}`+(combo>1?` 🔥 ${combo}`:'');
+ $('#name').textContent=S.r[0];
+ $('#steps').innerHTML=S.r[2].map((k,j)=>`<span class="${j<S.step?'done':j==S.step?'now':''}">${j<S.step||S.show?D[k][1]:'???'}</span>`).join('');
+ for(const z of ['board','mortar','tap']){const h=S.hold[z];$(`[data-z=${z}] .hold`).innerHTML=h?item(h,z):'';if(h&&WORK[z]?.[h])$(`[data-z=${z}] .item`).classList.add('raw')}
+ $$('.item').forEach(e=>e.classList.toggle('sel',!!sel&&e.dataset.k===sel.k&&e.dataset.src===sel.src));
+ const l=$('#liq').style;l.background=S.r[1];l.opacity=S.step/S.r[2].length}
+function drop(z,k,src){
+ sel=null;
+ if(z=='bin'){if(src!='shelf')delete S.hold[src];msg('Jeté.')}
+ else if(z=='cauldron'){if(S.phase!='prep')return;delete S.hold[src];
+  if(k===S.r[2][S.step]){S.step++;note(660,.3,.07);note(880,.4,.05,.08);msg('Parfait !');if(S.step==S.r[2].length){S.phase='stir';zone();$('#gauge').style.visibility='visible';msg('Touche le chaudron quand le trait est dans le vert !')}}
+  else{S.mis++;note(180,.4,.08);S.t-=6;msg(`Aïe ! Pas maintenant : ${D[k][1]}. -6 s`)}}
+ else if(src=='shelf'&&WORK[z]?.[k]&&!S.hold[z]){S.hold[z]=k;S.w=0;msg(`Touche ${z=='board'?'la planche':'le mortier'} plusieurs fois.`)}
+ else msg('Ça ne va pas là.');
+ draw()}
+function zone(){const w=60-S.stir*5,s=$('#gauge i').style;s.width=w+'%';s.left=50-w/2+'%'}
+const needle=()=>(1-Math.cos(performance.now()/1100))*50;
+function work(z){
+ if(z=='cauldron'&&S.phase=='stir'){if(Math.abs(needle()-50)<=(60-S.stir*5)/2+3){note(440+S.stir*110,.4,.07);if(++S.stir==3)return serve(true);zone();msg(`Bien ! ${S.stir}/3`)}else{msg('Presque ! Attends le vert, rien ne presse.')}return}
+ if(z=='tap'){if(!S.hold.tap){S.hold.tap='water';msg('Verse l’eau dans le chaudron.')}return draw()}
+ const k=S.hold[z],w=WORK[z]?.[k];if(!w)return msg('Choisis d’abord un ingrédient.');
+ $(`[data-z=${z}]`).animate([{transform:'rotate(-4deg)'},{transform:'rotate(4deg)'},{transform:'none'}],150);
+ if(++S.w>=w[1]){S.hold[z]=w[0];S.w=0;msg('Prêt ! Mets-le dans le chaudron.');draw()}else msg(`${S.w}/${w[1]}`)}
+function serve(ok){
+ on=false;S.phase='done';
+ if(ok){chime();combo=S.mis?0:combo+1;const g=Math.round((50+60*Math.max(0,S.t)/S.max)*(1+.25*Math.max(0,Math.min(4,combo-1))));score+=g;errs+=S.mis;msg(`+${g} pièces`)}else{combo=0;errs+=3}
+ $('#stu').src=IMG['eleve'+(n%4+1)+(ok?'happy':'unhappy')];$('#say').textContent=ok?'Merci, je me sens mieux !':'Trop long, je m’en vais !';
+ draw();n++;setTimeout(next,1800)}
+function endDay(){
+ const a=errs/DAYS[day].length,st=a<.5?3:a<1.5?2:1,last=day==2;let best=score;
+ try{best=Math.max(score,+localStorage.getItem('atelier_best')||0);localStorage.setItem('atelier_best',best)}catch(e){}
+ overlay('★'.repeat(st)+'☆'.repeat(3-st),`${score} pièces. Record : ${best}.`,last?'Rejouer':'Journée suivante');
+ if(last){day=0;score=0;combo=0;known.clear()}else day++}
+function act(el){
+ if(!on)return;const it=el.closest('.item'),z=el.closest('[data-z]')?.dataset.z;
+ if(it&&!it.classList.contains('raw')){const k=it.dataset.k,src=it.dataset.src;sel=sel&&sel.k==k&&sel.src==src?null:{k,src};msg(sel?'Touche maintenant un poste.':'');draw()}
+ else if(z){sel?drop(z,sel.k,sel.src):work(z)}}
+$('#snd').onclick=e=>{e.stopPropagation();quiet=!quiet;$('#snd').textContent=quiet?'🔇':'🎵'};
+$('#go').onclick=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}$('#ov').hidden=true;n=0;errs=0;next()};
+$('#book').onclick=()=>{if(!on||S.show)return;S.t-=5;S.show=true;draw();const c=S;setTimeout(()=>{if(S===c){S.show=false;draw()}},4000)};
+addEventListener('click',e=>{if(skip){skip=false;return}act(e.target)});
+addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches('.st')){e.preventDefault();act(e.target)}});
+addEventListener('pointerdown',e=>{skip=false;const it=e.target.closest('.item');if(it&&on)drag={k:it.dataset.k,src:it.dataset.src,x:e.clientX,y:e.clientY}});
+addEventListener('pointermove',e=>{if(!drag)return;if(!drag.g&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8){document.body.insertAdjacentHTML('beforeend',item(drag.k,'ghost'));drag.g=document.body.lastChild;drag.g.classList.add('ghost')}
+ if(drag.g){drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px'}});
+addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d?.g)return;d.g.remove();skip=true;const z=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-z]');if(z&&on)drop(z.dataset.z,d.k,d.src)});
+addEventListener('pointercancel',()=>{drag?.g?.remove();drag=null});
+setInterval(()=>{if(!on||S.phase=='stir')return;S.t-=.1;$('#pat').style.width=Math.max(0,100*S.t/S.max)+'%';if(S.t<=0)serve(false)},100);
+(function f(){if(S)$('#gauge b').style.left=needle()+'%';requestAnimationFrame(f)})();
+overlay('L’Atelier du Professeur','Glisse (ou touche) les ingrédients, prépare-les, verse-les dans l’ordre puis remue. Chaque recette n’est montrée qu’une fois !','Ouvrir l’atelier');
