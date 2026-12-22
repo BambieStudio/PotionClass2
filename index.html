@@ -1,6 +1,6 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>L’Atelier du Professeur</title>
-<meta name="claude:search" content="Jeu de potions magiques en français. On glisse ou touche les ingrédients, on les prépare, on remue le chaudron et on sert des élèves impatients en retenant les recettes. Ambiance bleu nuit et laiton, trois journées, étoiles et séries.">
+<title>Cours de Potions · Potion Class</title>
+<meta name="claude:search" content="Cours de Potions (Potion Class) : jeu de potions élégant en français ou en anglais. Écran d’accueil avec la professeure, ingrédients à préparer, remuage, mise en fiole et élèves impatients. Style blanc et bleu minimaliste, école de haute magie.">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body><main>
 <div class="top"><h1 id="day"></h1><span><span id="score"></span> <button id="snd" aria-label="Musique et sons">🎵</button></span></div>
@@ -8,12 +8,13 @@
 <div class="box cust"><img id="prof" data-i="professor" alt="Professeur"><div class="grow"><h2 id="name"></h2><div id="steps"></div></div><button id="book">📖 -5 s</button></div>
 <div class="row" id="shelf"></div>
 <div class="stations">
-<div class="st" tabindex="0" data-z="board"><img data-i="board" alt=""><div class="hold"></div>✂️ Couper</div>
-<div class="st" tabindex="0" data-z="mortar"><img data-i="mortar" alt=""><div class="hold"></div>Broyer</div>
-<div class="st" tabindex="0" data-z="tap"><img data-i="tap" alt=""><div class="hold"></div>Robinet</div>
-<div class="st" tabindex="0" data-z="bin"><img data-i="bin" alt=""><div>Jeter</div></div>
-</div><div class="pot"><div class="st big" tabindex="0" data-z="cauldron"><div id="liq"></div><img data-i="cauldron" alt="">Chaudron</div></div>
+<div class="st" tabindex="0" data-z="board"><img data-i="board" alt=""><div class="hold"></div>✂️ <span class="i">Couper</span></div>
+<div class="st" tabindex="0" data-z="mortar"><img data-i="mortar" alt=""><div class="hold"></div><span class="i">Broyer</span></div>
+<div class="st" tabindex="0" data-z="tap"><img data-i="tap" alt=""><div class="hold"></div><span class="i">Robinet</span></div>
+<div class="st" tabindex="0" data-z="bin"><img data-i="bin" alt=""><div class="i">Jeter</div></div>
+</div><div class="pot"><div class="st big" tabindex="0" data-z="cauldron"><div id="liq"></div><img data-i="cauldron" alt=""><span class="i">Chaudron</span><img id="fiole" data-i="fiole" alt="Fiole à remplir" hidden></div></div>
 <div id="gauge"><i></i><b></b></div><p id="msg" aria-live="polite"></p>
-</main><div id="ov"><div class="box"><h2 id="oT"></h2><p id="oP"></p><button id="go"></button></div></div>
+</main><div id="home"><img data-i="professor" alt=""><h1 class="i">Cours de Potions</h1><p class="i sub">École de haute magie</p><div class="lang"><button data-l="fr">Français</button><button data-l="en">English</button></div><p class="i rules">Prépare les ingrédients, verse-les dans l’ordre, remue, puis sers la fiole. Chaque recette n’est montrée qu’une fois !</p><button id="start" class="i">Entrer en classe</button></div>
+<div id="ov" hidden><div class="box"><img data-i="professor" id="oI" alt=""><h2 id="oT"></h2><p id="oP"></p><button id="go"></button></div></div>
 <script src="script.js"></script>
 </body></html>
