@@ -45,3 +45,5 @@ h1,h2{color:#ffc675;font-size:18px}button{background:#4a2e36;border-color:#8a5a4
 .fly{position:fixed;width:5px;height:5px;border-radius:50%;background:#ffd98a;box-shadow:0 0 10px 3px #ffb34788;pointer-events:none;animation:fly 9s ease-in-out infinite alternate}
 @keyframes fly{50%{opacity:.2}to{transform:translate(30px,-60px)}}
 @media(prefers-reduced-motion:reduce){.fly{animation:none}}
+#shelf{gap:3px}#shelf .item{font-size:9px}#shelf .item img{height:clamp(26px,4.8vh,48px)}.pot{min-height:110px}
+.big>#fiole:not([hidden]){position:absolute;left:25%;top:5%;width:50%;height:80%;flex:none;pointer-events:none}
