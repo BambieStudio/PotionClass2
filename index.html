@@ -1,20 +1,46 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cours de Potions · Potion Class</title>
-<meta name="claude:search" content="Cours de Potions (Potion Class) : jeu de potions élégant en français ou en anglais. Écran d’accueil avec la professeure, ingrédients à préparer, remuage, mise en fiole et élèves impatients. Style blanc et bleu minimaliste, école de haute magie.">
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body><main>
-<div class="top"><h1 id="day"></h1><span><span id="score"></span> <button id="snd" aria-label="Musique et sons">🎵</button></span></div>
-<div class="box cust"><img id="stu" alt="Élève"><div class="grow"><b id="say"></b><div class="bar"><i id="pat"></i></div></div></div>
-<div class="box cust"><img id="prof" data-i="professor" alt="Professeur"><div class="grow"><h2 id="name"></h2><div id="steps"></div></div><button id="book">📖 -5 s</button></div>
-<div class="row" id="shelf"></div>
-<div class="stations">
-<div class="st" tabindex="0" data-z="board"><img data-i="board" alt=""><div class="hold"></div>✂️ <span class="i">Couper</span></div>
-<div class="st" tabindex="0" data-z="mortar"><img data-i="mortar" alt=""><div class="hold"></div><span class="i">Broyer</span></div>
-<div class="st" tabindex="0" data-z="tap"><img data-i="tap" alt=""><div class="hold"></div><span class="i">Robinet</span></div>
-<div class="st" tabindex="0" data-z="bin"><img data-i="bin" alt=""><div class="i">Jeter</div></div>
-</div><div class="pot"><div class="st big" tabindex="0" data-z="cauldron"><div id="liq"></div><img data-i="cauldron" alt=""><span class="i">Chaudron</span><img id="fiole" data-i="fiole" alt="Fiole à remplir" hidden></div></div>
-<div id="gauge"><i></i><b></b></div><p id="msg" aria-live="polite"></p>
-</main><div id="home"><img data-i="professor" alt=""><h1 class="i">Cours de Potions</h1><p class="i sub">École de haute magie</p><div class="lang"><button data-l="fr">Français</button><button data-l="en">English</button></div><p class="i rules">Prépare les ingrédients, verse-les dans l’ordre, remue, puis sers la fiole. Chaque recette n’est montrée qu’une fois !</p><button id="start" class="i">Entrer en classe</button></div>
-<div id="ov" hidden><div class="box"><img data-i="professor" id="oI" alt=""><h2 id="oT"></h2><p id="oP"></p><button id="go"></button></div></div>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#10172f">
+<title>L’Apothicaire de Beauxbâtons</title>
+<meta name="description" content="Prépare des potions magiques à Beauxbâtons, soigne les élèves et développe ton apothicairerie.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bambiestudio.github.io/PotionClass/">
+<meta property="og:title" content="L’Apothicaire de Beauxbâtons">
+<meta property="og:description" content="Une journée à l'apothicairerie : prépare des remèdes, gagne des pièces et améliore ta boutique magique.">
+<meta property="og:image" content="https://github.com/BambieStudio/PotionClass/blob/main/assets/apercuJeu.png?raw=true">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<div id="app">
+ <main id="scene">
+  <div id="bg"></div>
+  <header id="hud">
+   <div class="hudStat"><span class="hudIcon">☼</span><span id="coin">0</span></div>
+   <div class="dayStat"><span id="dayLabel">JOUR 1</span><div id="pat"><i></i></div><small id="patienceLabel">PATIENCE</small></div>
+   <div class="hudStat"><span class="hudIcon">✦</span><span id="combo">×1</span></div>
+   <button id="mute" aria-label="Activer ou couper le son">♫</button>
+   <button id="book" aria-label="Ouvrir le grimoire"></button>
+  </header>
+  <div id="queue"><span class="queueTitle" id="queueTitle">À SUIVRE</span><div id="queueFaces"></div></div>
+  <div id="bubble"></div>
+  <div id="wrap">
+   <div id="student"></div><div id="counter"></div><div id="potbox"><div id="liq"></div></div><div id="msg"></div>
+  </div>
+ </main>
+ <section id="panel">
+  <div class="recipeHeader"><span id="recipeCaption">COMMANDE EN COURS</span><span id="mistakes">✧ 0</span></div>
+  <div id="rec"></div>
+  <div id="row"><div id="hand"></div><button id="bin" aria-label="Jeter l’ingrédient"></button></div>
+  <div id="shelf"></div>
+ </section>
+ <div class="ov" id="title"><div id="langs"><button class="lg on" data-l="fr">FR</button><button class="lg" data-l="en">EN</button></div><div class="crest">✦ BEAUXBÂTONS ✦</div><h1 id="tTitle">L’Apothicaire<br>de Beauxbâtons</h1><p id="tIntro">Une journée magique t’attend.</p><div class="introFeatures"><span>✧ Prépare</span><span>✧ Sers</span><span>✧ Améliore</span></div><button class="btn" id="go">Ouvrir l’officine</button><small id="saveNote">Ta progression est sauvegardée sur cet appareil.</small></div>
+ <div class="ov hide" id="recipe"><div class="paper"><div class="paperTop">GRIMOIRE DE L’APOTHICAIRE</div><div id="paper"></div></div><button class="btn" id="closeBook">J’ai compris</button></div>
+ <div class="ov hide" id="end"><div class="crest">✦ BILAN DE LA JOURNÉE ✦</div><h1 id="endT">Fin de journée</h1><div id="stars"></div><div id="endtxt"></div><div class="summaryStats"><div><b id="dayScore">0</b><small>POINTS</small></div><div><b id="served">0/6</b><small>ÉLÈVES SERVIS</small></div><div><b id="earned">0</b><small>PIÈCES GAGNÉES</small></div></div><button class="btn" id="again">Continuer</button><button class="btn sec" id="upgradeOpen">Améliorer l’officine</button><button class="btn textBtn" id="menu">Menu</button></div>
+ <div class="ov hide" id="upgrade"><div class="crest">✦ ATELIER & AMÉLIORATIONS ✦</div><h1 id="upgradeTitle">Ton officine</h1><p id="upgradeIntro">Investis tes pièces pour faciliter les prochaines journées.</p><div id="wallet"></div><div id="upgradeList"></div><button class="btn" id="upgradeClose">Retour à la journée</button></div>
+</div>
 <script src="script.js"></script>
 </body></html>
